@@ -340,6 +340,7 @@
     "interpretation": {
       "mechanism_1_post_launch_settling": "the prior 30-day window of a young page catches more of its launch ramp. Median prev-30d share falls from 0.342 to 0.305 across the age range while the last-30d share rises. A page settling off a launch spike registers as declining under a label that only compares two adjacent windows",
       "mechanism_2_survivorship": "ML-09 established the corpus is 100% active content. Pages that launched and died are already gone, so the old bands contain only what stabilised. Some of the attenuation with age is selection and this data cannot separate the two",
+      "mechanism_3_feature_degradation": "median word count is 0 in both bands past 365 days -- word count is simply missing on most old pages. The model may rank old content lower partly because it can see less about it, which is a data-quality gradient rather than a content finding, and it is the one mechanism of the three that is fixable upstream",
       "what_this_does_not_license": "no claim that content stops decaying with age, and no refresh cadence. Both mechanisms predict the same curve and neither is testable without dated history and refresh outcomes",
       "what_it_does_license": "read the queue within an age band. Ranked across the whole corpus, the youngest band supplies more of the queue than its share of the corpus, and some of those rows are settling rather than declining"
     }

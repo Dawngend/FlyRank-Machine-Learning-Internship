@@ -63,8 +63,8 @@ Badges not opening *your* copy? Colab's built-in opener always works: **File →
 ### Prefer local?
 
 ```bash
-git clone <this-repo-url>
-cd flyrank-ml-internship-starter
+git clone https://github.com/Dawngend/FlyRank-Machine-Learning-Internship.git
+cd FlyRank-Machine-Learning-Internship
 pip install -r requirements.txt          # or: uv pip install -r requirements.txt
 python scripts/run_all.py
 ```
