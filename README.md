@@ -1,4 +1,39 @@
-# FlyRank ML Internship — Starter Repo
+# Content Decay Ranking
+
+A content team has 30,000 pages and only enough time to review about a thousand. Which pages should they open first?
+
+This is my capstone for the FlyRank machine learning internship. I ranked 30,000 pages from 32 clients by how likely they are to be losing search traffic, and compared a simple hand rule, logistic regression and a random forest.
+
+| Method | Precision in the top 1,000 |
+| --- | --- |
+| Any page at random (base rate) | 0.542 |
+| Hand rule | 0.558 |
+| Random forest | 0.726 |
+
+The test splits are grouped by client, so no client is in both train and test. I also checked the data for leakage and found two columns that rebuild the label exactly. They are not in the model.
+
+**Read it:** [paper](https://flyrank-ml-capstone.vercel.app) · [full report](work/capstone_report.md) · [capstone notebook](work/notebooks/capstone.ipynb)
+
+**Run it** (about a minute after the install):
+
+```bash
+git clone https://github.com/Dawngend/FlyRank-Machine-Learning-Internship.git
+cd FlyRank-Machine-Learning-Internship
+pip install -r requirements.txt
+python scripts/01_prepare_features.py
+python work/scripts/train_refresh_model.py
+python work/scripts/validation_audit.py
+```
+
+**What is mine:** the scripts, results, report and filled-in notebooks in `work/`. The rest, including the blank templates in `work/`, is the FlyRank starter kit.
+
+**Limits:** the ranking helps a person choose what to review. It does not prove that refreshing a page brings traffic back.
+
+---
+
+## About the starter kit
+
+The text below came with the FlyRank ML Internship starter repo. It is for interns who make their own copy.
 
 **Applied Search Intelligence: Google Search Ranking & Discoverability**
 
@@ -16,7 +51,7 @@ no private client data, no setup headaches.
 
 ---
 
-## Quickstart — first win in 2 minutes
+### Quickstart — first win in 2 minutes
 
 The fastest path is Google Colab (one click, zero install). Open Notebook 1 and run all cells:
 
@@ -32,7 +67,7 @@ The fastest path is Google Colab (one click, zero install). Open Notebook 1 and 
 
 ---
 
-## Your assignment notebooks — open, fill, save, done
+### Your assignment notebooks — open, fill, save, done
 
 Every assignment is one pre-named skeleton notebook in `work/notebooks/`. Click its badge,
 fill the sections in order, then **File → Save a copy in GitHub → OK** — the dialog is
@@ -60,7 +95,7 @@ already pre-filled with your repo and the right path.
 Badges not opening *your* copy? Colab's built-in opener always works: **File → Open notebook
 → GitHub tab** → paste `github.com/you/your-repo` → pick the notebook.
 
-### Prefer local?
+#### Prefer local?
 
 ```bash
 git clone https://github.com/Dawngend/FlyRank-Machine-Learning-Internship.git
@@ -73,7 +108,7 @@ That runs the whole pipeline on the bundled sample and writes results to `output
 
 ---
 
-## What you get
+### What you get
 
 | Path | What it is |
 |---|---|
@@ -84,7 +119,7 @@ That runs the whole pipeline on the bundled sample and writes results to `output
 | `work/` | **Your space.** Lane experiments and your capstone live here — see `work/README.md`. |
 | `docs/` | The core docs + the data dictionary (see below). |
 
-### Read these (in `docs/`)
+#### Read these (in `docs/`)
 
 1. **`ml-core-foundation-framework.md`** — the first-principles map of ML as a whole system. The backbone of the live sessions.
 2. **`ml-intern-dataset-and-lane-guide.md`** — how to use the data safely, the capstone workflow, and the analysis "lanes" you can pick from.
@@ -93,7 +128,7 @@ That runs the whole pipeline on the bundled sample and writes results to `output
 
 ---
 
-## The pipeline (what `run_all.py` does)
+### The pipeline (what `run_all.py` does)
 
 ```text
 01_prepare_features.py   clean + build the feature vector, define the label
@@ -113,7 +148,7 @@ live, so they always reflect the current data and environment.
 
 ---
 
-## Data safety (read `DATA_USE.md`)
+### Data safety (read `DATA_USE.md`)
 
 - Only the small **anonymized** CSV ships here — no client names, domains, URLs, titles, or keywords.
 - **Never** add raw private client data to this repo or your fork. Need more data? Request an approved
@@ -126,7 +161,7 @@ The `.gitignore` blocks datasets by default, and CI fails any commit that includ
 
 ---
 
-## Assignments & schedule
+### Assignments & schedule
 
 Weekly assignments, live events, and the capstone live on **your portal board** (your
 enrollment email has your access link). This repo is the shared technical foundation they all
