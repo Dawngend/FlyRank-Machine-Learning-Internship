@@ -41,3 +41,5 @@ python work/scripts/validation_audit.py
 
 - This finds pages that are already losing traffic. It is not proof that it can forecast a future drop: 13 features come from the same 90 days that the label is measured in, and without them precision in the top 1,000 falls from 0.726 to 0.604. A real forecast needs dated data, with features from before the label period.
 - The ranking helps a person choose what to review. It does not prove that refreshing a page brings traffic back.
+
+**Correction, January 2027:** the hand rule was scored without its own tie-break, which made it look weaker (0.558 instead of 0.586). The results here and in the paper are corrected. The week 5 and week 6 notebooks still show the earlier run.
