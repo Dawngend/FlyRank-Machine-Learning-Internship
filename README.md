@@ -13,6 +13,8 @@ This is my capstone for the FlyRank machine learning internship. I ranked 30,000
 | Logistic regression | 0.710 | 0.084 |
 | Random forest | 0.726 | 0.054 |
 
+On the same client-held-out folds, removing the 13 features built from the overlapping 90-day window drops the random forest's precision in the top 1,000 from 0.726 to 0.604.
+
 These are averages over five test splits, and the spread is the standard deviation. Both models beat the hand rule. The random forest is only 0.016 ahead of logistic regression, which is smaller than the spread, so I do not claim it is clearly better.
 
 **How I kept the test fair:**

@@ -71,11 +71,11 @@ def make_folds(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray) -> list:
     return list(GroupKFold(n_splits=N_SPLITS).split(X, y, groups))
 
 
-def make_models() -> dict[str, Pipeline]:
+def make_models(numeric=NUMERIC, categorical=CATEGORICAL) -> dict[str, Pipeline]:
     pre = ColumnTransformer(
         [
-            ("num", StandardScaler(), NUMERIC),
-            ("cat", OneHotEncoder(handle_unknown="ignore", min_frequency=25), CATEGORICAL),
+            ("num", StandardScaler(), numeric),
+            ("cat", OneHotEncoder(handle_unknown="ignore", min_frequency=25), categorical),
         ]
     )
     return {

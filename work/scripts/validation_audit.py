@@ -54,6 +54,15 @@ LABEL_COL = "is_declining_label"
 LABEL_SOURCE = ["trend_direction", "trend_pct"]
 TREND_INPUTS = ["impressions_last_30d", "impressions_prev_30d"]
 
+# See docs/data-dictionary.md: the trailing 90 days cover both label windows.
+# Keep days_since_last_update and freshness_tier as export-time state.
+OVERLAPS_LABEL_WINDOW = [
+    "log_impressions_90d", "log_clicks_90d", "log_sessions_90d",
+    "log_ai_sessions_90d", "days_with_impressions", "days_with_sessions",
+    "ctr", "avg_position", "engagement_rate", "scroll_rate", "ai_traffic_pct",
+    "impression_tier", "position_tier",
+]
+
 # Anything at or above this scored alone is not a feature, it is the answer.
 LEAK_THRESHOLD = 0.90
 # Above this is worth a sentence in the report even if it is legitimate.
@@ -244,6 +253,34 @@ def client_overlap(folds, groups) -> float:
     return float(np.mean(shares))
 
 
+def window_overlap_check(frame, y, folds) -> dict:
+    """Compare grouped forest scores with and without the overlapping features."""
+    kept_numeric = [name for name in NUMERIC if name not in OVERLAPS_LABEL_WINDOW]
+    kept_categorical = [name for name in CATEGORICAL if name not in OVERLAPS_LABEL_WINDOW]
+    result = {"dropped_features": OVERLAPS_LABEL_WINDOW}
+    X = frame[NUMERIC + CATEGORICAL]
+    for name, numeric, categorical in (
+        ("all_features", NUMERIC, CATEGORICAL),
+        ("outside_label_window_only", kept_numeric, kept_categorical),
+    ):
+        metrics = {"roc_auc": [], "p@100": [], "p@1000": []}
+        for train_idx, test_idx in folds:
+            forest = make_models(numeric, categorical)["random_forest"]
+            forest.fit(X.iloc[train_idx], y[train_idx])
+            scores = forest.predict_proba(X.iloc[test_idx])[:, 1]
+            y_test = y[test_idx]
+            metrics["roc_auc"].append(roc_auc_score(y_test, scores))
+            for k in (100, 1000):
+                precision = precision_at_k(y_test, scores, k)
+                if precision is not None:
+                    metrics[f"p@{k}"].append(precision)
+        result[name] = {
+            metric: float(np.mean(values)) if values else None
+            for metric, values in metrics.items()
+        }
+    return result
+
+
 def run() -> dict:
     frame = pd.read_csv(FEATURE_PATH)
     y = frame[LABEL_COL].to_numpy()
@@ -311,6 +348,7 @@ def run() -> dict:
                 "month (2026-06) needs the dated warehouse release to be run"
             ),
         },
+        "window_overlap": window_overlap_check(frame, y, grouped_folds),
     }
 
 

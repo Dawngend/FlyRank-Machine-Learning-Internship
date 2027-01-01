@@ -1408,5 +1408,32 @@
   "time_aware_split": {
     "status": "not_applicable",
     "reason": "the starter CSV is one undated snapshot; the contract's sealed test month (2026-06) needs the dated warehouse release to be run"
+  },
+  "window_overlap": {
+    "dropped_features": [
+      "log_impressions_90d",
+      "log_clicks_90d",
+      "log_sessions_90d",
+      "log_ai_sessions_90d",
+      "days_with_impressions",
+      "days_with_sessions",
+      "ctr",
+      "avg_position",
+      "engagement_rate",
+      "scroll_rate",
+      "ai_traffic_pct",
+      "impression_tier",
+      "position_tier"
+    ],
+    "all_features": {
+      "roc_auc": 0.6707028436878273,
+      "p@100": 0.776,
+      "p@1000": 0.726
+    },
+    "outside_label_window_only": {
+      "roc_auc": 0.5417383164855133,
+      "p@100": 0.602,
+      "p@1000": 0.6035999999999999
+    }
   }
 }

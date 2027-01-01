@@ -89,6 +89,8 @@ alone (single-feature ROC-AUC of 0.486 and 0.621); their ratio scores 1.000. A o
 scan cannot see a leak that lives in an interaction. Neither column is in the model, and the exclusion
 is now enforced by an assertion in the notebook rather than by memory.
 
+On the same client-held-out folds, removing the 13 features whose 90-day window contains both label windows drops the random forest's mean ROC-AUC from 0.671 to 0.542, precision at 100 from 0.776 to 0.602, and precision at 1,000 from 0.726 to 0.604.
+
 **Client-identifying content.** None. Clients appear only as pseudonymized `client_id` values used for
 fold assignment. The delivered queue CSV carries no label column and no client name. Reason codes are
 generic categories.
