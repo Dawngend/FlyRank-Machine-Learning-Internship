@@ -370,6 +370,11 @@ labelled as such.
 exists anywhere in the data. The model ranks pages by whether impressions already fell, not by
 whether an edit would help. Every result is observational.</li>
 
+<li><strong>This is not proof that it can forecast a future drop.</strong> Thirteen features come from the
+same 90 days that the label is measured in. Without them, precision at 1,000 falls from 0.726 to 0.604
+on the same client-held-out folds. A real forecast needs dated data, with features from before the
+label period.</li>
+
 <li><strong>The corpus is survivors only.</strong> All 30,000 rows pass the active-content filter
 (impressions and sessions both above zero). The model has never seen a page that already died and
 cannot rank one. The same filter sits under several findings in the source research paper, which

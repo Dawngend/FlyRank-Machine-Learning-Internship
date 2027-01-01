@@ -21,7 +21,7 @@ These are averages over five test splits, and the spread is the standard deviati
 - Two columns, `impressions_last_30d` and `impressions_prev_30d`, rebuild the label exactly when used together. They are not in the model.
 - [Tests](work/tests/test_leakage_and_split.py) check both points, and GitHub reruns the capstone scripts on every push to `main`.
 
-**Read it:** [paper](https://flyrank-ml-capstone.vercel.app) · [full report](work/capstone_report.md) · [capstone notebook](work/notebooks/capstone.ipynb)
+**Read it:** [paper](https://dawngend.github.io/FlyRank-Machine-Learning-Internship/) · [full report](work/capstone_report.md) · [capstone notebook](work/notebooks/capstone.ipynb)
 
 **Run it** (Python 3.12 or newer, a few minutes after the install):
 
