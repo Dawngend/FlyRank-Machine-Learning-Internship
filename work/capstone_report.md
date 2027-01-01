@@ -246,8 +246,8 @@ which is where the forest's advantage is consistent. If a cycle only ever reache
 logistic regression and the queue becomes fully explainable.
 
 **What the queue delivers.** Working the top 1,000 in this order surfaces 778 declining pages against
-roughly 542 expected from an arbitrary order: about 236 fewer wasted reviews per thousand, a lift of
-1.44x over the base rate.
+roughly 611 expected from an arbitrary order of the eligible pool: about 167 fewer wasted reviews per
+thousand, a lift of 1.27x over the eligible base rate.
 
 **How an editor uses it tomorrow.** Open `work/outputs/refresh_action_queue.csv`, work top down, and
 run four checks on each page before editing anything:

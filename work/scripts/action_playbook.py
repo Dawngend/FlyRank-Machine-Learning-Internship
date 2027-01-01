@@ -420,8 +420,9 @@ def out_of_fold_scores(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray) -> np
     return scores
 
 
-def queue_quality(y_ranked: np.ndarray, base_rate: float) -> dict:
-    """Precision at each depth a cycle might reach, against the base rate."""
+def queue_quality(y_ranked: np.ndarray) -> dict:
+    """Precision at each depth a cycle might reach, against the ranked pool's base rate."""
+    base = float(y_ranked.mean())
     out = {}
     for depth in REVIEW_DEPTHS:
         if len(y_ranked) < depth:
@@ -429,8 +430,9 @@ def queue_quality(y_ranked: np.ndarray, base_rate: float) -> dict:
         precision = float(y_ranked[:depth].mean())
         out[f"p@{depth}"] = {
             "precision": round(precision, 4),
-            "lift_vs_base_rate": round(precision / base_rate, 4),
+            "lift_vs_base_rate": round(precision / base, 4),
             "declining_pages_found": int(y_ranked[:depth].sum()),
+            "expected_by_chance": round(base * depth, 1),
             "wasted_reviews": int(depth - y_ranked[:depth].sum()),
         }
     return out
@@ -549,12 +551,13 @@ def run() -> dict:
         "corpus": {
             "rows": int(len(frame)),
             "base_rate": round(base_rate, 4),
+            "eligible_base_rate": round(float(y_ranked.mean()), 4),
             "clients": int(pd.Series(groups).nunique()),
             "held_out_no_prior_window": int(no_prior_window.sum()),
             "held_out_declining_count": int(y[no_prior_window.to_numpy()].sum()),
             "eligible_for_queue": int(len(eligible)),
         },
-        "queue_quality": queue_quality(y_ranked, base_rate),
+        "queue_quality": queue_quality(y_ranked),
         "archetypes": archetype_summary(ranked, delivered),
         "content_decay": content_decay(ranked, delivered),
         "explainability": {

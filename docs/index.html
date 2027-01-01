@@ -120,7 +120,7 @@ defending it now.
 <div class="stats">
   <div class="stat"><div class="v">30,000</div><div class="l">pages, 32 clients</div></div>
   <div class="stat"><div class="v">0.542</div><div class="l">base rate of declining pages</div></div>
-  <div class="stat"><div class="v">1.44&times;</div><div class="l">lift from the shipped queue</div></div>
+  <div class="stat"><div class="v">1.27&times;</div><div class="l">lift over the eligible pool</div></div>
 </div>
 
 <p>
@@ -405,18 +405,18 @@ starter release is undated, so the design is recorded and not executed.</li>
 <p>
 The shipped output is a 1,000-page queue drawn from 26,612 eligible pages, scored out of fold so that
 every page is ranked by a model that never saw its client. Working it top down surfaces
-<strong>778 declining pages against roughly 542</strong> expected from an arbitrary order: about 236
-fewer wasted reviews per thousand.
+<strong>778 declining pages against roughly 611</strong> expected from an arbitrary order of the
+eligible pool: about 167 fewer wasted reviews per thousand.
 </p>
 
 <figure>
-<svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of queue precision at review depths 100, 250, 500 and 1000, all well above the 0.542 base rate">
+<svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of queue precision at review depths 100, 250, 500 and 1000, all well above the 0.611 eligible base rate">
   <style>
     .l3{font:12px -apple-system,system-ui,sans-serif; fill:var(--muted)}
     .v3{font:13px ui-monospace,monospace; fill:var(--ink); font-weight:600}
   </style>
-  <line x1="60" y1="118" x2="620" y2="118" stroke="var(--warn)" stroke-width="1" stroke-dasharray="4 3"/>
-  <text class="l3" x="620" y="112" text-anchor="end" fill="var(--warn)">base rate 0.542</text>
+  <line x1="60" y1="87" x2="620" y2="87" stroke="var(--warn)" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="l3" x="620" y="81" text-anchor="end" fill="var(--warn)">eligible base rate 0.611</text>
   <line x1="60" y1="210" x2="620" y2="210" stroke="var(--line)"/>
 
   <rect x="88" y="55" width="96" height="155" fill="var(--accent)"/>
@@ -436,8 +436,8 @@ fewer wasted reviews per thousand.
   <text class="l3" x="556" y="228" text-anchor="middle">top 1000</text>
 </svg>
 <figcaption>
-Precision of the delivered queue at each depth a review cycle might reach, against the 0.542 base
-rate. These figures describe this specific artefact, drawn from 26,612 eligible pages. They are not
+Precision of the delivered queue at each depth a review cycle might reach, against the 0.611
+eligible base rate. These figures describe this specific artefact, drawn from 26,612 eligible pages. They are not
 the generalisation claim, which remains precision@1000 of 0.726 (sd 0.054) measured per fold.
 </figcaption>
 </figure>

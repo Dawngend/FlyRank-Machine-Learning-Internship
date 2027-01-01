@@ -12,6 +12,7 @@
   "corpus": {
     "rows": 30000,
     "base_rate": 0.5421,
+    "eligible_base_rate": 0.6111,
     "clients": 32,
     "held_out_no_prior_window": 3388,
     "held_out_declining_count": 0,
@@ -20,26 +21,30 @@
   "queue_quality": {
     "p@100": {
       "precision": 0.77,
-      "lift_vs_base_rate": 1.4205,
+      "lift_vs_base_rate": 1.2601,
       "declining_pages_found": 77,
+      "expected_by_chance": 61.1,
       "wasted_reviews": 23
     },
     "p@250": {
       "precision": 0.804,
-      "lift_vs_base_rate": 1.4832,
+      "lift_vs_base_rate": 1.3157,
       "declining_pages_found": 201,
+      "expected_by_chance": 152.8,
       "wasted_reviews": 49
     },
     "p@500": {
       "precision": 0.782,
-      "lift_vs_base_rate": 1.4426,
+      "lift_vs_base_rate": 1.2797,
       "declining_pages_found": 391,
+      "expected_by_chance": 305.5,
       "wasted_reviews": 109
     },
     "p@1000": {
       "precision": 0.778,
-      "lift_vs_base_rate": 1.4352,
+      "lift_vs_base_rate": 1.2732,
       "declining_pages_found": 778,
+      "expected_by_chance": 611.1,
       "wasted_reviews": 222
     }
   },

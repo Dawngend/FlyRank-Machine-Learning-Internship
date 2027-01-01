@@ -2,9 +2,9 @@
 <style>text{font-family:system-ui,sans-serif;font-size:12px;fill:#333}.t{font-size:14px;font-weight:600}.s{font-size:11px;fill:#777}</style>
 <rect width="640" height="300" fill="white"/>
 <text class="t" x="52" y="24">Queue precision by review depth</text>
-<text class="s" x="52" y="40">out-of-fold random forest, 26,612 eligible pages, base rate 0.542</text>
-<line x1="52" y1="141.7" x2="588" y2="141.7" stroke="#c33" stroke-width="1" stroke-dasharray="4 3"/>
-<text class="s" x="492" y="136.7" fill="#c33">base rate 0.542</text>
+<text class="s" x="52" y="40">out-of-fold random forest, 26,612 eligible pages, eligible base rate 0.611</text>
+<line x1="52" y1="128.2" x2="588" y2="128.2" stroke="#c33" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="s" x="588" y="123.2" text-anchor="end" fill="#c33">eligible base rate 0.611</text>
 <rect x="77.1" y="97.1" width="83.8" height="150.9" fill="#3b6ea5"/>
 <text x="119.0" y="91.1" text-anchor="middle">0.770</text>
 <text x="119.0" y="266.0" text-anchor="middle">p@100</text>
