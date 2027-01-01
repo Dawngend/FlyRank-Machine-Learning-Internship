@@ -40,10 +40,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import GroupKFold
 
 from baseline_action_score import EXCLUDED_FIELDS, LABEL_FIELDS, build
-from train_refresh_model import CATEGORICAL, NUMERIC, N_SPLITS, SEED, make_models, precision_at_k
+from train_refresh_model import CATEGORICAL, NUMERIC, SEED, make_folds, make_models, precision_at_k
 
 ROOT = Path(__file__).resolve().parents[2]
 FEATURE_PATH = ROOT / "data" / "processed" / "refresh_feature_vector.csv"
@@ -413,7 +412,7 @@ def content_decay(eligible: pd.DataFrame, delivered: pd.DataFrame) -> dict:
 def out_of_fold_scores(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray) -> np.ndarray:
     """Score every row with a model that never saw its client."""
     scores = np.full(len(X), np.nan)
-    for train_idx, test_idx in GroupKFold(n_splits=N_SPLITS).split(X, y, groups):
+    for train_idx, test_idx in make_folds(X, y, groups):
         pipe = make_models()[SHIPPED_MODEL]
         pipe.fit(X.iloc[train_idx], y[train_idx])
         scores[test_idx] = pipe.predict_proba(X.iloc[test_idx])[:, 1]

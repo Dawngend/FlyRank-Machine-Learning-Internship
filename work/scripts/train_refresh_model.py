@@ -66,6 +66,11 @@ def precision_at_k(y_true: np.ndarray, scores: np.ndarray, k: int) -> float | No
     return float(np.asarray(y_true)[order][:k].mean())
 
 
+def make_folds(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray) -> list:
+    """Train and test row numbers for each fold. No client is on both sides."""
+    return list(GroupKFold(n_splits=N_SPLITS).split(X, y, groups))
+
+
 def make_models() -> dict[str, Pipeline]:
     pre = ColumnTransformer(
         [
@@ -119,8 +124,7 @@ def run() -> dict:
     ].to_numpy()
 
     X = frame[NUMERIC + CATEGORICAL]
-    splitter = GroupKFold(n_splits=N_SPLITS)
-    folds = list(splitter.split(X, y, groups))
+    folds = make_folds(X, y, groups)
 
     results: dict[str, dict] = {
         name: {"roc_auc": [], "average_precision": [], **{f"p@{k}": [] for k in K_VALUES}}

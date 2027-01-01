@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
-from sklearn.model_selection import GroupKFold, StratifiedKFold
+from sklearn.model_selection import StratifiedKFold
 
 from baseline_action_score import EXCLUDED_FIELDS, LABEL_FIELDS, build
 from train_refresh_model import (
@@ -40,6 +40,7 @@ from train_refresh_model import (
     NUMERIC,
     N_SPLITS,
     SEED,
+    make_folds,
     make_models,
     precision_at_k,
 )
@@ -249,7 +250,7 @@ def run() -> dict:
     groups = frame["client_id"].to_numpy()
     X = frame[NUMERIC + CATEGORICAL]
 
-    grouped_folds = list(GroupKFold(n_splits=N_SPLITS).split(X, y, groups))
+    grouped_folds = make_folds(X, y, groups)
     naive_folds = list(
         StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=SEED).split(X, y)
     )

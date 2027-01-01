@@ -33,6 +33,36 @@ jobs:
           test -f outputs/model_report.md
           echo "Pipeline produced expected outputs."
 
+  run-capstone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Prepare the features
+        run: python scripts/01_prepare_features.py
+
+      - name: Test the leakage columns and the client split
+        run: python -m pytest -q work/tests
+
+      - name: Run the capstone scripts
+        run: |
+          python work/scripts/baseline_action_score.py
+          python work/scripts/train_refresh_model.py
+          python work/scripts/validation_audit.py
+          python work/scripts/action_playbook.py
+
+      - name: Check the README numbers against the new results
+        run: python -m pytest -q work/tests/test_readme_numbers.py
+
   data-leak-check:
     runs-on: ubuntu-latest
     steps:

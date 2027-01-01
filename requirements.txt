@@ -1,7 +1,8 @@
-pandas>=2.2
-numpy>=1.26
-scikit-learn>=1.4
-matplotlib>=3.8
-reportlab>=4.0
-duckdb>=1.0
-huggingface_hub>=0.24
+# Checked on Python 3.12 with work/scripts/. Other versions can move the third decimal.
+pandas==3.1.2
+numpy==2.6.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+reportlab==5.2.0
+duckdb==2.0.1
+huggingface_hub==2.9.0
