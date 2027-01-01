@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -119,6 +120,12 @@ def build(frame: pd.DataFrame) -> pd.DataFrame:
     ).reset_index(drop=True)
     scored["rank"] = scored.index + 1
     return scored
+
+
+def scores_in_row_order(features: pd.DataFrame) -> np.ndarray:
+    """Turn build()'s ranking into a per-row score in the caller's row order."""
+    ranked = build(features.assign(_i=range(len(features))))
+    return (-ranked.sort_values("_i")["rank"]).to_numpy()
 
 
 def main() -> None:

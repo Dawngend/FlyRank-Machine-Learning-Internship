@@ -35,7 +35,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier, export_text
 
-from baseline_action_score import EXCLUDED_FIELDS, LABEL_FIELDS, build
+from baseline_action_score import EXCLUDED_FIELDS, LABEL_FIELDS, scores_in_row_order
 
 SEED = 42
 N_SPLITS = 5
@@ -112,16 +112,7 @@ def run() -> dict:
     features_only = frame.drop(
         columns=[c for c in LABEL_FIELDS + EXCLUDED_FIELDS if c in frame.columns]
     )
-    baseline_scored = build(features_only)
-    baseline_by_row = (
-        baseline_scored.set_index(baseline_scored.index)["action_score"]
-        .reindex(range(len(frame)))
-        .to_numpy()
-    )
-    # build() sorts; recover per-original-row scores by re-scoring in place.
-    baseline_by_row = build(features_only.assign(_i=range(len(features_only)))).sort_values("_i")[
-        "action_score"
-    ].to_numpy()
+    baseline_by_row = scores_in_row_order(features_only)
 
     X = frame[NUMERIC + CATEGORICAL]
     folds = make_folds(X, y, groups)

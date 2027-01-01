@@ -94,7 +94,7 @@ from the FlyRank ML Internship starter release, against a label derived from the
 against logistic regression and a random forest under a client-grouped 5-fold split, with a leakage
 audit run on the final feature set. The random forest ranked declining pages at precision@1000 of
 <strong>0.726</strong> (sd 0.054) against a base rate of <strong>0.542</strong>, ahead of the hand
-rule's 0.558 on all five held-out client folds; the audit also found that two shipped columns
+rule's 0.586 on all five held-out client folds; the audit also found that two shipped columns
 reconstruct the label exactly, and that a naive row-level split would have overstated the
 top-of-queue result by 22.7%. The output is a 1,000-page review queue with reason codes, intended to
 order human review of refresh candidates, and it is not evidence that refreshing any page recovers
@@ -263,7 +263,7 @@ is now enforced by an assertion rather than by memory.
 <thead><tr><th>Scorer</th><th class="n">ROC-AUC</th><th class="n">precision@50</th><th class="n">precision@1000</th></tr></thead>
 <tbody>
 <tr><td>Base rate</td><td class="n">0.500</td><td class="n">0.542</td><td class="n">0.542</td></tr>
-<tr><td>Hand rule</td><td class="n">0.539</td><td class="n">0.616 <span style="color:var(--faint)">&plusmn;.136</span></td><td class="n">0.558 <span style="color:var(--faint)">&plusmn;.067</span></td></tr>
+<tr><td>Hand rule</td><td class="n">0.579</td><td class="n">0.564 <span style="color:var(--faint)">&plusmn;.161</span></td><td class="n">0.586 <span style="color:var(--faint)">&plusmn;.092</span></td></tr>
 <tr><td>Logistic regression</td><td class="n">0.660</td><td class="n">0.788 <span style="color:var(--faint)">&plusmn;.095</span></td><td class="n">0.710 <span style="color:var(--faint)">&plusmn;.084</span></td></tr>
 <tr class="hi"><td>Random forest</td><td class="n">0.671</td><td class="n">0.776 <span style="color:var(--faint)">&plusmn;.088</span></td><td class="n">0.726 <span style="color:var(--faint)">&plusmn;.054</span></td></tr>
 <tr><td>Decision tree, depth 2</td><td class="n">0.608</td><td class="n">0.628 <span style="color:var(--faint)">&plusmn;.077</span></td><td class="n">0.613 <span style="color:var(--faint)">&plusmn;.074</span></td></tr>
@@ -272,7 +272,7 @@ is now enforced by an assertion rather than by memory.
 </div>
 
 <p>
-The hand rule orders the first hundred rows and then collapses to chance. The forest holds its
+The hand rule sits only modestly above chance across the queue. The forest holds its
 advantage a thousand rows deep, which is the difference between a way to find fifty pages and a queue
 that survives a full review cycle.
 </p>
@@ -284,7 +284,7 @@ The same models under a naive row-level shuffle instead of client grouping:
 </p>
 
 <figure>
-<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart: precision@50 inflation from a naive split rises with model capacity, from minus 9.7 percent for the hand rule to plus 22.7 percent for the random forest">
+<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart: precision@50 inflation from a naive split rises with model capacity, from minus 19.1 percent for the hand rule to plus 22.7 percent for the random forest">
   <style>
     .l2{font:13px -apple-system,system-ui,sans-serif; fill:var(--ink)}
     .v2{font:13px ui-monospace,monospace; fill:var(--ink); font-weight:600}
@@ -295,8 +295,8 @@ The same models under a naive row-level shuffle instead of client grouping:
   <text class="a2" x="120" y="16">model capacity increases downward</text>
 
   <text class="l2" x="14" y="45">hand rule</text>
-  <rect x="206" y="33" width="29" height="16" fill="var(--accent)"/>
-  <text class="v2" x="196" y="46" text-anchor="end">&minus;9.7%</text>
+  <rect x="178" y="33" width="57" height="16" fill="var(--accent)"/>
+  <text class="v2" x="168" y="46" text-anchor="end">&minus;19.1%</text>
 
   <text class="l2" x="14" y="85">tree, depth 2</text>
   <rect x="235" y="73" width="6" height="16" fill="var(--muted)"/>
@@ -391,7 +391,7 @@ to a new client, and the queue should be worked within a client rather than acro
 
 <li><strong>The advantage at the top of the queue is directional, not consistent.</strong> The forest
 leads the hand rule at precision@1000 on five of five folds, but at precision@50 on only four of five.
-On the fifth fold the hand rule wins, 0.76 to 0.62.</li>
+On the fifth fold the hand rule wins, 0.80 to 0.62.</li>
 
 <li><strong>The within-queue ordering is not explainable.</strong> The model-derived reason codes fire
 on the whole queue, so they explain the population rather than why row 12 sits above row 400.</li>

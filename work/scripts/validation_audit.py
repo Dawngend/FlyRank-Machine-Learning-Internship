@@ -33,7 +33,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
-from baseline_action_score import EXCLUDED_FIELDS, LABEL_FIELDS, build
+from baseline_action_score import EXCLUDED_FIELDS, LABEL_FIELDS, scores_in_row_order
 from train_refresh_model import (
     CATEGORICAL,
     K_VALUES,
@@ -228,11 +228,7 @@ def score_baseline_rule(frame: pd.DataFrame, y, folds) -> dict:
     features_only = frame.drop(
         columns=[c for c in LABEL_FIELDS + EXCLUDED_FIELDS if c in frame.columns]
     )
-    scores = (
-        build(features_only.assign(_i=range(len(features_only))))
-        .sort_values("_i")["action_score"]
-        .to_numpy()
-    )
+    scores = scores_in_row_order(features_only)
     block = {"roc_auc": [], "average_precision": [], **{f"p@{k}": [] for k in K_VALUES}}
     for _, test_idx in folds:
         y_test, s_test = y[test_idx], scores[test_idx]

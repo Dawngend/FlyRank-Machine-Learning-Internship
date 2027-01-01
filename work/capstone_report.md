@@ -16,7 +16,7 @@ from the FlyRank ML Internship starter release, against a label derived from the
 impression change. A transparent hand rule was built first, then compared against logistic regression
 and a random forest under a client-grouped 5-fold split, with a leakage audit run on the final
 feature set. The random forest ranked declining pages at precision@1000 of 0.726 (standard deviation
-0.054) against a base rate of 0.542, ahead of the hand rule's 0.558 on all five held-out client folds;
+0.054) against a base rate of 0.542, ahead of the hand rule's 0.586 on all five held-out client folds;
 the audit also found that two shipped columns reconstruct the label exactly, and that a naive
 row-level split would have overstated the top-of-queue result by 22.7%. The output is a 1,000-page
 review queue with reason codes, intended to order human review of content refresh candidates, and it
@@ -115,9 +115,9 @@ is traceable to one sentence.
 identical metric, rather than against the whole-corpus figure quoted in Week 4. Comparing a
 fold-evaluated model against a whole-corpus baseline would have flattered the model.
 
-**Its numbers, on the same split as everything else:** precision@50 of 0.616 (sd 0.136), precision@1000
-of 0.558 (sd 0.067), ROC-AUC 0.539, against a base rate of 0.542. The rule orders the first hundred
-rows and then collapses to chance.
+**Its numbers, on the same split as everything else:** precision@50 of 0.564 (sd 0.161), precision@1000
+of 0.586 (sd 0.092), ROC-AUC 0.579, against a base rate of 0.542. The rule sits only modestly above
+chance across the queue.
 
 ---
 
@@ -166,7 +166,7 @@ hand, and it stays in the contract as future work rather than being claimed here
 | Scorer | ROC-AUC | precision@50 | precision@1000 |
 |---|---:|---:|---:|
 | Base rate | 0.500 | 0.542 | 0.542 |
-| ML-07 hand rule | 0.539 | 0.616 (sd 0.136) | 0.558 (sd 0.067) |
+| ML-07 hand rule | 0.579 | 0.564 (sd 0.161) | 0.586 (sd 0.092) |
 | Logistic regression | 0.660 | 0.788 (sd 0.095) | 0.710 (sd 0.084) |
 | **Random forest** | **0.671** | **0.776 (sd 0.088)** | **0.726 (sd 0.054)** |
 | Decision tree, depth 2 | 0.608 | 0.628 (sd 0.077) | 0.613 (sd 0.074) |
@@ -175,7 +175,7 @@ hand, and it stays in the contract as future work rather than being claimed here
 
 | Scorer | precision@50, grouped | precision@50, naive | Inflation |
 |---|---:|---:|---:|
-| ML-07 hand rule | 0.616 | 0.556 | −9.7% |
+| ML-07 hand rule | 0.564 | 0.456 | −19.1% |
 | Decision tree, depth 2 | 0.628 | 0.640 | +1.9% |
 | Logistic regression | 0.788 | 0.896 | +13.7% |
 | Random forest | 0.776 | 0.952 | +22.7% |
@@ -199,7 +199,7 @@ are not comparable to folds that do not.
 
 At the top of the queue the advantage over the rule is directional rather than consistent: the forest
 leads the rule at precision@1000 on 5 of 5 folds, but at precision@50 on only 4 of 5. On the fifth
-fold the hand rule wins, 0.76 to 0.62.
+fold the hand rule wins, 0.80 to 0.62.
 
 ---
 

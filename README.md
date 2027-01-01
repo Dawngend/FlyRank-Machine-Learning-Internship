@@ -9,7 +9,7 @@ This is my capstone for the FlyRank machine learning internship. I ranked 30,000
 | Method | Precision in the top 1,000 | Spread between folds |
 | --- | --- | --- |
 | Any page at random (base rate) | 0.542 | |
-| Hand rule | 0.558 | 0.067 |
+| Hand rule | 0.586 | 0.092 |
 | Logistic regression | 0.710 | 0.084 |
 | Random forest | 0.726 | 0.054 |
 
