@@ -23,7 +23,7 @@ These are averages over five test splits, and the spread is the standard deviati
 
 **Read it:** [paper](https://flyrank-ml-capstone.vercel.app) · [full report](work/capstone_report.md) · [capstone notebook](work/notebooks/capstone.ipynb)
 
-**Run it** (Python 3.12 or newer, about two and a half minutes after the install):
+**Run it** (Python 3.12 or newer, a few minutes after the install):
 
 ```bash
 git clone https://github.com/Dawngend/FlyRank-Machine-Learning-Internship.git
