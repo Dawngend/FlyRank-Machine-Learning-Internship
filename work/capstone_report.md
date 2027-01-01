@@ -1,7 +1,8 @@
-# Capstone Report — Freestyle: AI Referral and GEO Opportunity Scoring
+# Capstone Report: Ranking Pages by Content Decay
 
 - **Author:** Dawn Andrei Pamesa
-- **Lane:** Freestyle, AI Referral and Generative Engine Optimization (GEO) Opportunity Scoring
+- **Lane:** Freestyle. Declared in Week 1 as AI Referral and Generative Engine Optimization (GEO)
+  Opportunity Scoring, then narrowed to content decay (see "The scope change" in section 1)
 - **Repo:** https://github.com/Dawngend/FlyRank-Machine-Learning-Internship
 - **Date:** 2026-08-25
 
@@ -284,6 +285,7 @@ From a fresh clone:
 ```bash
 pip install -r requirements.txt
 python scripts/run_all.py
+python -m pytest -q work/tests
 python work/scripts/baseline_action_score.py
 python work/scripts/train_refresh_model.py
 python work/scripts/validation_audit.py
