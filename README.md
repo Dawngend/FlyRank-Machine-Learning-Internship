@@ -13,8 +13,6 @@ This is my capstone for the FlyRank machine learning internship. I ranked 30,000
 | Logistic regression | 0.710 | 0.084 |
 | Random forest | 0.726 | 0.054 |
 
-On the same client-held-out folds, removing the 13 features built from the overlapping 90-day window drops the random forest's precision in the top 1,000 from 0.726 to 0.604.
-
 These are averages over five test splits, and the spread is the standard deviation. Both models beat the hand rule. The random forest is only 0.016 ahead of logistic regression, which is smaller than the spread, so I do not claim it is clearly better.
 
 **How I kept the test fair:**
@@ -39,4 +37,7 @@ python work/scripts/validation_audit.py
 
 **What is mine:** the scripts, tests, results, report and filled-in notebooks in `work/`. The rest, including the blank templates in `work/`, is the [FlyRank starter kit](docs/STARTER_KIT.md).
 
-**Limits:** the ranking helps a person choose what to review. It does not prove that refreshing a page brings traffic back.
+**Limits:**
+
+- This finds pages that are already losing traffic. It is not proof that it can forecast a future drop: 13 features come from the same 90 days that the label is measured in, and without them precision in the top 1,000 falls from 0.726 to 0.604. A real forecast needs dated data, with features from before the label period.
+- The ranking helps a person choose what to review. It does not prove that refreshing a page brings traffic back.
